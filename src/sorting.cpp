@@ -35,9 +35,6 @@ bool SortingAlgorithms::isSorted(const std::vector<int>& values) {
 }
 
 void SortingAlgorithms::mergeSortRecursive(std::vector<int>& values, std::size_t left, std::size_t right) {
-    if (left >= right) {
-        return;
-    }
 
     if (left < right) {
         std::size_t mid = left + (right - left) / 2;
