@@ -4,6 +4,10 @@
 #include <stdexcept>
 
 std::vector<int> SortingAlgorithms::mergeSort(const std::vector<int>& values) {
+    if (values.empty()) {
+        return {};
+    }
+
     int size = static_cast<int>(values.size());
     std::vector<int> sorted_values = values;
     mergeSortRecursive(sorted_values, 0, size - 1);
@@ -11,6 +15,10 @@ std::vector<int> SortingAlgorithms::mergeSort(const std::vector<int>& values) {
 }
 
 std::vector<int> SortingAlgorithms::quickSort(const std::vector<int>& values) {
+    if (values.empty()) {
+        return {};
+    }
+
     int size = static_cast<int>(values.size());
     std::vector<int> sorted_values = values;
     quickSortRecursive(sorted_values, 0, size - 1);
@@ -27,6 +35,10 @@ bool SortingAlgorithms::isSorted(const std::vector<int>& values) {
 }
 
 void SortingAlgorithms::mergeSortRecursive(std::vector<int>& values, std::size_t left, std::size_t right) {
+    if (left >= right) {
+        return;
+    }
+
     if (left < right) {
         std::size_t mid = left + (right - left) / 2;
         mergeSortRecursive(values, left, mid);
