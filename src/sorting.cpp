@@ -54,32 +54,25 @@ void SortingAlgorithms::merge(std::vector<int>& values, std::size_t left, std::s
     for (std::size_t i = 0; i < n1; ++i) {
         left_arr[i] = values[left + i];
     }
-    for (std::size_t i = 0; i < n2; ++i) {
-        right_arr[i] = values[mid + 1 + i];
+    for (std::size_t j = 0; j < n2; ++j) {
+        right_arr[j] = values[mid + 1 + j];
     }
 
     std::size_t i = 0, j = 0, k = left;
     while (i < n1 && j < n2) {
         if (left_arr[i] <= right_arr[j]) {
-            values[k] = left_arr[i];
-            ++i;
+            values[k++] = left_arr[i++];
         } else {
-            values[k] = right_arr[j];
-            ++j;
+            values[k++] = right_arr[j++];
         }
-        ++k;
     }
 
     while (i < n1) {
-        values[k] = left_arr[i];
-        ++i;
-        ++k;
+        values[k++] = left_arr[i++];
     }
 
     while (j < n2) {
-        values[k] = right_arr[j];
-        ++j;
-        ++k;
+        values[k++] = right_arr[j++];
     }
 }
 
